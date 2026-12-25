@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-charcoal: #171717;
+  --color-gold: #c6a15b;
+  --color-cream: #f5f0e8;
+  --color-white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-cormorant), Georgia, serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #c6a15b;
+    color: #171717;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c6a15b;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-14;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold-dark;
+  }
+
+  .eyebrow-light {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold;
+  }
+
+  .eyebrow::before,
+  .eyebrow-light::before {
+    content: '';
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.75;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 border border-gold bg-gold px-7 py-3.5 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 ease-luxury hover:border-gold-light hover:bg-gold-light hover:shadow-gold active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2.5 border border-charcoal bg-charcoal px-7 py-3.5 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-cream transition-all duration-300 ease-luxury hover:border-gold hover:bg-gold hover:text-charcoal active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2.5 border border-cream/55 bg-transparent px-7 py-3.5 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-cream transition-all duration-300 ease-luxury hover:border-gold hover:bg-gold/10 hover:text-gold-light active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2.5 border border-charcoal/30 bg-transparent px-7 py-3.5 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 ease-luxury hover:border-charcoal hover:bg-charcoal hover:text-cream active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-editorial {
+    @apply w-full border border-charcoal/20 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40 transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:bg-cream/60 disabled:opacity-70;
+  }
+
+  .input-editorial-dark {
+    @apply w-full border border-white/15 bg-charcoal-soft px-4 py-3 text-sm text-cream placeholder:text-cream/40 transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-60;
+  }
+
+  .label-editorial {
+    @apply mb-2 block text-[0.72rem] font-medium uppercase tracking-[0.16em] text-charcoal/80;
+  }
+
+  .divider-gold {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/45 to-transparent;
+  }
+}
+
+/* Native <dialog> animations and backdrop */
+dialog.aurelia-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 48rem);
+  width: 100%;
+  color: inherit;
+}
+
+dialog.aurelia-dialog::backdrop {
+  background: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+dialog.aurelia-dialog[open] {
+  animation: dialogReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle hero Ken Burns motion */
+@keyframes heroSlowZoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.hero-slow-zoom {
+  animation: heroSlowZoom 24s ease-in-out infinite alternate;
+}
+
+/* Subtle reveal helper */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-slow-zoom {
+    animation: none;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  dialog.aurelia-dialog[open] {
+    animation: none;
+  }
+}
